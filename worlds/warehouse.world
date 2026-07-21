@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="warehouse">
+    <include><uri>model://sun</uri></include>
+    <include><uri>model://ground_plane</uri></include>
+
+    <!-- Kệ hàng 1 -->
+    <model name="shelf_1">
+      <static>true</static>
+      <pose>2 1 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.5 1.5 1.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.5 1.5 1.0</size></box></geometry></visual>
+      </link>
+    </model>
+
+    <!-- Kệ hàng 2 -->
+    <model name="shelf_2">
+      <static>true</static>
+      <pose>2 -1.5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.5 1.5 1.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.5 1.5 1.0</size></box></geometry></visual>
+      </link>
+    </model>
+
+    <!-- Kệ hàng 3 -->
+    <model name="shelf_3">
+      <static>true</static>
+      <pose>0.5 2 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>1.5 0.5 1.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>1.5 0.5 1.0</size></box></geometry></visual>
+      </link>
+    </model>
+
+    <!-- Vật thể mục tiêu (Quả cầu đỏ) -->
+    <model name="target_sphere">
+      <static>true</static>
+      <pose>3.0 0 0.3 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+          </material>
+        </visual>
+        <collision name="col"><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+      </link>
+    </model>
+  </world>
+</sdf>

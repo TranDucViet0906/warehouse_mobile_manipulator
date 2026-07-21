@@ -1,0 +1,34 @@
+<launch>
+  <!-- Launch Gazebo với warehouse.world -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find warehouse_mobile_manipulator)/worlds/warehouse.world"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="true"/>
+  </include>
+
+  <!-- Load Robot Description -->
+  <param name="robot_description" textfile="$(find warehouse_mobile_manipulator)/urdf/robot.urdf" />
+
+  <!-- Spawn Robot vào Gazebo -->
+  <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+        args="-urdf -model warehouse_mobile_manipulator -param robot_description -x 0 -y 0 -z 0.1"/>
+
+  <!-- Robot State Publisher -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+
+  <!-- Joint State Publisher GUI để điều khiển tay máy -->
+  <node name="joint_state_publisher_gui" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" />
+
+  <!-- Static TF Broadcaster -->
+  <node name="static_broadcaster" pkg="warehouse_mobile_manipulator" type="static_broadcaster" output="screen" />
+
+  <!-- Dynamic TF Listener -->
+  <node name="tf_listener" pkg="warehouse_mobile_manipulator" type="tf_listener.py" output="screen" />
+
+  <!-- Safety Monitor Node -->
+  <node name="safety_monitor" pkg="warehouse_mobile_manipulator" type="safety_monitor.py" output="screen" />
+
+  <!-- RViz -->
+  <node name="rviz" pkg="rviz" type="rviz" respawn="false" output="screen" />
+</launch>
