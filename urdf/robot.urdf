@@ -242,5 +242,9 @@
       </plugin>
     </sensor>
   </gazebo>
-
+<!-- Giảm ma sát caster để tránh kéo lệch xe khi di chuyển -->
+<gazebo reference="caster_wheel">
+  <mu1>0.0</mu1>
+  <mu2>0.0</mu2>
+</gazebo>
 </robot>
