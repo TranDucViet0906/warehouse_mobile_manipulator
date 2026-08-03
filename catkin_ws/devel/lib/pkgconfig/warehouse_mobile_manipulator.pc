@@ -1,0 +1,8 @@
+prefix=/home/viet/catkin_ws/devel
+
+Name: warehouse_mobile_manipulator
+Description: Description of warehouse_mobile_manipulator
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 

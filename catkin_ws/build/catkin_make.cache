@@ -1,0 +1,2 @@
+warehouse_mobile_manipulator
+-DCATKIN_DEVEL_PREFIX=/home/viet/catkin_ws/devel -DCMAKE_INSTALL_PREFIX=/home/viet/catkin_ws/install -G Unix Makefiles
